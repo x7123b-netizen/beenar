@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بینراو — ئەرشیفی فیلم و زنجیرە</title>
+  <meta name="description" content="هەموو فیلم و زنجیرەکانی بینراو — بێ ڕیکلام، ئۆفلاین، لە ناخۆی خۆتەوە.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238b7cff'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/">
+      <span class="brand-logo">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">بینراو</span>
+      <span class="brand-tag">ئەرشیفی بێ ڕیکلام</span>
+    </a>
+    <nav class="nav">
+      <a data-nav="home" href="#/">سەرەتا</a>
+      <a data-nav="movie" href="#/browse?type=movie">فیلمەکان</a>
+      <a data-nav="series" href="#/browse?type=series">زنجیرەکان</a>
+      <a data-nav="top" href="#/browse?sort=views">باشترینەکان</a>
+    </nav>
+    <form class="search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 2a8 8 0 105.3 14l5 5 1.4-1.4-5-5A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z" fill="currentColor"/></svg>
+      <input id="searchInput" type="search" placeholder="گەڕان بۆ فیلم یان زنجیرە…" autocomplete="off" aria-label="گەڕان">
+    </form>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <span>بینراو — ئەرشیفی ناوخۆیی · هەموو داتاکان لە <code>data.js</code>دا پێکهێنراون · بێ ڕیکلام و بێ ترەیکەر</span>
+    <span class="foot-built" id="footBuilt"></span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
