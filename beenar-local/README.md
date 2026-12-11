@@ -34,9 +34,12 @@ node build.js
 
 - Video plays through **iframe embeds only** (vidmoly, beenar, StreamSB/playerwish,
   sendvid) — hls.js can't load the m3u8 cross-origin, iframes work everywhere.
-- The vidmoly embed pops an extra ad tab via `window.open`, so *only* vidmoly
-  frames get a `sandbox` without `allow-popups`. playerwish refuses any sandboxed
-  frame, so it loads bare.
+- Some embeds pop an extra ad tab (`rv.convictgreyed.com` & friends) via
+  `window.open` on play-click. The fix: give those frames a `sandbox` without
+  `allow-popups` — works for **vidmoly** and **beenar.uns.bio** (both accept a
+  sandbox). **StreamSB** (playerwish) and **KRJ** (voe.sx) refuse any sandboxed
+  frame, so they load bare and may pop occasionally — pick another server then.
+  **Sendvid** never pops.
 - vidmoly is flaky (~half of loads show "The embed could not be loaded" from
   inside its own iframe). The server dock under the player re-loads on click —
   even clicking the active server re-fetches.

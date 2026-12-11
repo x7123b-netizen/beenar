@@ -365,11 +365,14 @@
       emptyMsg.hidden = true;
       if (curSel >= vids.length) curSel = 0;
       const u = fixUrl(vids[curSel].u);
-      // vidmoly pops an extra browser tab (its ad-lander) via window.open;
-      // sandbox it without allow-popups to kill that. Other embeds (e.g.
-      // playerwish/StreamSB) refuse to render inside any sandboxed frame,
-      // so only vidmoly gets one. Must be set before assigning src.
-      if (/vidmoly/i.test(u)) {
+      // Some embeds pop an extra browser tab (their ad-lander, e.g.
+      // rv.convictgreyed.com) via window.open when play is clicked.
+      // Sandboxing without allow-popups kills that — but only embeds that
+      // ACCEPT a sandbox can use it: vidmoly and beenar.uns.bio do;
+      // playerwish (StreamSB) and voe.sx (KRJ) refuse any sandboxed frame,
+      // so those load bare and may pop occasionally. Must be set before
+      // assigning src.
+      if (/vidmoly|beenar\.uns\.bio/i.test(u)) {
         frame.setAttribute(
           "sandbox",
           "allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock allow-orientation-lock"
